@@ -18,7 +18,7 @@ Clone the template repository then, from the repo root:
 
 1. Install required packages with `pixi install --locked`
 2. Build the template image for Nextflow with `docker build --platform linux/amd64 -t bio-project-template:dev containers/`
-3. Run a Hello World test with Snakemake, and Nextflow using -profile test,docker with `pixi run test`
+3. Then 'pixi run test' to run a Hello World test with Snakemake, and Nextflow using -profile test,docker.
 
 ## Create a new project from template
 
