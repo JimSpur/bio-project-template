@@ -12,5 +12,5 @@ LABEL org.opencontainers.image.title="bio-project-template" \
       org.opencontainers.image.description="Base image for the bioinformatics project template's Nextflow processes" \
       org.opencontainers.image.licenses="MIT"
 
-# Tools for later projects go here: Projects created from this template image install tools 
-# from this repo's pixi.toml and pixi.lock with pixi install --locked, so the image matches the host 
+# Tools for later projects go here: Projects created from this template image install tools
+# from this repo's pixi.toml and pixi.lock with pixi install --locked, so the image matches the host
