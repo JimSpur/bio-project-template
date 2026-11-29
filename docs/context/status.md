@@ -2,7 +2,7 @@
 
 <!-- Owner: Claude Code. Rewritten by /handoff at the end of each session. -->
 
-Last updated: 2026-11-27, machine: MacBook, commit: 25ac9d2 (`main` up to date with `origin/main`, clean tree). Steps 1-8 done; step 9 (README) in progress: outline agreed, no text written yet.
+Last updated: 2026-11-29, machine: Studio, commit: 8a247d7 (`main` up to date with `origin/main`, clean tree before this handoff). Steps 1-8 done; step 9 (README) written by James and the fresh-clone check passed; two README points wait for the Project (inbox).
 
 ## Done
 
@@ -25,13 +25,10 @@ Last updated: 2026-11-27, machine: MacBook, commit: 25ac9d2 (`main` up to date w
 
 ## In progress
 
-- Step 9 (README, James writes; Code tutors). `README.md` still has 2 lines (title and one-line description). Outline agreed with James on 2026-11-27, checked by Code against `brief.md` success criteria and design step 9:
-  - `# bio-project-template`, with the question in one sentence under the title.
-  - `## Quick start`: the one-command test. Open point for James: the steps a fresh clone needs before `pixi run test` (see `CLAUDE.md` Commands: install, image build).
-  - `## Create new project from template`: clone, build the image, rename the `bio-project-template:dev` tag (in `workflow/nextflow.config`, `.github/workflows/ci.yml`, README), and the repository layout (workflows create `results/`; data outside the repo, path in `config/config.yaml`; `work/` in a scratch folder set with `-w`).
-  - `## Platform specific configuration`: Mac amd64 emulation and the expected platform-mismatch warning; the template sets no Apptainer cache, each machine sets `NXF_APPTAINER_CACHEDIR`.
-  - `## Test with pixi run`: nf-core/demo smoke-test commands and notes. Open point for James: overlap with `Quick start`; a heading such as `Smoke test with nf-core/demo` was suggested.
-  - `## Claude Code process`, `## License` (`LICENSE` exists).
+- Step 9 (README, James writes; Code tutors). James wrote and committed `README.md` in `6f23fb5` (and the matching inbox entries in `6f23fb5` and `8a247d7`). Sections: one-line description (no question line), `## Quick Start` (`pixi install --locked`, `docker build --platform linux/amd64 -t bio-project-template:dev containers/`, `pixi run test`), `## Create a new project from template` (Use this template, rename the image tag in `ci.yml` and `nextflow.config`, project name in `pixi.toml` and `containers/Dockerfile`, layout tree, ignored `results/`, `work/`, `data/`), `## Platform specific notes` (amd64 build on the Macs, expected platform-mismatch warning, no Apptainer cache in the template, `NXF_APPTAINER_CACHEDIR`), `## NF-Core demo` (launch from a scratch folder with `-w`, example commands for Mac and Linux), `## Coding agent workflow notes`, `## License`.
+  - Design step 9 items present (checked by Code): image build before the Nextflow test, platform-mismatch warning on the Macs, no Apptainer cache set by the template.
+  - Design check "a fresh clone follows the README and the tests pass": passed on the Studio (see Results).
+  - Waiting for the Project (inbox 2026-11-29): the README has no question line, against the `brief.md` success criterion; the tag-rename list leaves out the README, against design step 9.
 
 ## Blocked
 
@@ -65,6 +62,7 @@ Last updated: 2026-11-27, machine: MacBook, commit: 25ac9d2 (`main` up to date w
 | Step 8 Studio: 8 of 8 tasks, "Pipeline completed successfully" (pasted by James); trace has 8 rows; log shows Nextflow 26.10.7, `revision: 1.2.0` (checked by Code). Peak RSS: MULTIQC 1 GB (highest), FASTQC 420-571 MB | Studio | `~/scratch/nfcore/results/demo/` (outside the repo) | `pixi run -m ~/repos/bio-project-template nextflow run nf-core/demo -profile test,docker,emulate_amd64 --outdir ~/scratch/nfcore/results/demo -w ~/scratch/nfcore/work -r 1.2.0`, from `~/scratch/nfcore`; template `0d0466f` |
 | Step 8 MacBook: 8 of 8 (pasted by James); trace 8 tasks `COMPLETED`, exit 0; Nextflow 26.10.7, `revision: 1.2.0`, `-profile test,docker,emulate_amd64`; no WARN lines in `.nextflow.log` (checked by Code over SSH) | MacBook | `~/scratch/nfcore/results/demo/` | same command as the Studio (run by James); template `0d0466f` |
 | Step 8 PC: completed successfully (reported by James); trace 8 tasks `COMPLETED`, exit 0; Nextflow 26.10.7, `revision: 1.2.0`, `-profile test,apptainer`; one WARN: Apptainer cache directory not defined, images stored in `~/scratch/nfcore/work/singularity` (checked by Code over SSH; see inbox) | PC | `~/scratch/nfcore/results/demo/` | same command with `-profile test,apptainer`, in `tmux` (run by James); template `0d0466f` |
+| Step 9 fresh-clone check passed: clone at `8a247d7`, clean `git status`, lock `ea43a39e…`; Snakemake 3 of 3 steps, Nextflow `sayHello` and `convertToUpper` `COMPLETED` exit 0; outputs `Hello World` / `HELLO WORLD` for both workflows; image `bio-project-template:dev` `amd64`, ID `88f3044a17a4` (run reported successful by James; files and logs checked by Code). Image creation date shows 2026-11-10, before the Dockerfile existed, so whether `docker build` ran fresh in this clone is not confirmed; cause not checked | Studio | `~/scratch/readme-check/bio-project-template/` (`results/`, `work/`, `.nextflow.log`, `.snakemake/log/`) | README Quick start steps, from the clone root (run by James); `8a247d7` |
 | `~/.zshenv` 2026-11-26 lines in effect: `docker` = `~/.orbstack/bin/docker` and `orb status` `Running` on the MacBook and the Studio; `NXF_APPTAINER_CACHEDIR=~/.apptainer/nxf-cache` on the PC (checked by Code) | MacBook (local), Studio and PC (over SSH) | none | `zsh -c 'command -v docker; orb status'`, `ssh studio 'command -v docker; orb status'`, `ssh ubuntu-pc 'echo $NXF_APPTAINER_CACHEDIR'`; `25ac9d2` |
 
 ## Hours
@@ -82,11 +80,13 @@ Last updated: 2026-11-27, machine: MacBook, commit: 25ac9d2 (`main` up to date w
 | 2026-11-26 | 1.5 | 11.25 | /sync-context, step 6b (full Snakemake, Python pin, `.editorconfig`, CI whitespace check), step 7 on PC, Studio and MacBook |
 | 2026-11-26 (second) | 2.5 | 13.75 | /sync-context, step 6c (Pixi 0.85.0, Python 3.13, relock), step 7 re-run over SSH, nf-core intro, step 8 on all three, reading run outputs |
 | 2026-11-27 | 0.5 | 14.25 | MacBook: pull, /sync-context (OrbStack PATH, Apptainer cache decisions), step 9 README outline |
+| 2026-11-29 | 0.5 | 14.75 | Studio: /sync-context (no Project changes), step 9 fresh-clone check of the README passed |
 
 ## Next
 
-1. Step 9 (README, James): write the question line and `## Quick start` first, then ask Code to read them. Follow the outline under In progress. No placeholder `data/`, `results/` or `work/` folders in the template. Possibly mention `.editorconfig` (Positron may need the EditorConfig extension; not checked), the local whitespace check `git diff --check 4b825dc642cb6eb9a060e54bf8d69288fbee4904`, and the step 8 smoke-test commands (`pixi run -m <repo> nextflow run nf-core/demo -r 1.2.0 …`, `emulate_amd64` on the Macs, `apptainer` on the PC; commands are in the Results table). Design check: a fresh clone follows the README and the tests pass.
-2. Optional cleanup (James's choice): `~/scratch/nfcore` on the Studio, MacBook and PC; `~/step7b-test.log` on the PC and MacBook. (OrbStack now starts at login on both Macs by decision, so the earlier `orb stop` item is dropped.)
-3. Optional (curiosity, not a design step): repeat the smoke test on one machine to see run-to-run spread of FASTQC peak RSS. Across machines it was 420-571 MB with no pattern (MacBook, also emulated, was lowest for 2 of 3 samples), so emulation is not shown to raise memory.
-4. Note: folders only reach another machine once they hold a tracked file.
-5. For the Project: the two Open inbox entries of 2026-11-26 (`docker` over SSH, Apptainer cache) are decided in decisions.md 2026-11-26 and the fix is checked (see Results); they can move to Resolved.
+1. For the Project: decide the two 2026-11-29 README entries in the inbox (question line; README in the tag-rename list). Then James edits the README to match, and step 9 can close.
+2. For the Project: the two Open inbox entries of 2026-11-26 (`docker` over SSH, Apptainer cache) are decided in decisions.md 2026-11-26 and the fix is checked (see Results); they can move to Resolved.
+3. Optional: a fresh-clone check on the PC (native amd64 build, same `pixi run test`); not required by the design. Not yet checked: `ssh macbook 'command -v docker'` from another machine, and a Nextflow run on the PC using `NXF_APPTAINER_CACHEDIR`.
+4. Optional cleanup (James's choice): `~/scratch/readme-check` on the Studio; `~/scratch/nfcore` on the Studio, MacBook and PC; `~/step7b-test.log` on the PC and MacBook.
+5. Optional (curiosity, not a design step): repeat the smoke test on one machine to see run-to-run spread of FASTQC peak RSS (420-571 MB across machines, no pattern).
+6. After step 9: closing is done by the Project (archive `docs/context/` under `docs/archive/phase-0/`, restore placeholders, template flag, tag `v0.1`).
