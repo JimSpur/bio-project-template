@@ -1,4 +1,6 @@
 # bio-project-template
+[![CI](https://github.com/JimSpur/bio-project-template/actions/workflows/ci.yml/badge.svg)](https://github.com/JimSpur/bio-project-template/actions/workflows/ci.yml)
+
 A template repository for reproducible bioinformatics projects and workflows on Linux and macOS using pixi, Docker/Apptainer, Nextflow and Snakemake, tested in CI.
 
 - Requires pixi version `>=0.85.0`
