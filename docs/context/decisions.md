@@ -6,6 +6,12 @@
 
 None yet. The Project adds a task here when James says he can do it himself.
 
+## 2026-11-29: README opening, tag-rename list, and where the build record is kept
+
+- Decision: (1) The template README opens with a description of what the template provides and has no question line; the `brief.md` criterion changes to match. (2) The README is dropped from the places to rename the image tag (design step 9); instead the create-a-project steps say to replace the template README with the project's own. (3) At close the build context is not archived in this repo. The Dev Setup hub keeps it: `claude/phase-0-build-context.md` holds the four Project-owned files, and the final `status.md` and `inbox.md` are copied into the hub. The repo gets the placeholder files back. Resolves inbox entries "README opens with a description, not the question" (2026-11-29) and "README not listed as a place to rename the image tag" (2026-11-29).
+- Why: (1) A template README is read by people deciding whether to use it, so it says what they get; the question belongs to the build plan. (2) A new project rewrites its README, so renaming a tag in it is wasted work, but without a step it would start with the template's README. (3) "Use this template" copies every file, so an archive here would land in every later project. The build files are already in the public git history, so this keeps the template clean rather than making them private.
+- Alternatives rejected: a question or "Why" line after the description; `docs/archive/phase-0/` in the repo; a separate private repo for the archive.
+
 ## 2026-11-26: `docker` over SSH on the Macs, and the Apptainer image cache on the PC
 
 - Decision: the shared `~/.zshenv` gets two more guarded lines. (1) `~/.orbstack/bin` on the PATH, so `ssh macbook '<command>'` and `ssh studio '<command>'` find `docker`. OrbStack starts at login on both Macs (set by James 2026-11-26), and `CLAUDE.md` says to check `orb status` before a remote Docker run. (2) `NXF_APPTAINER_CACHEDIR=$HOME/.apptainer/nxf-cache`, guarded by `command -v apptainer` so only the PC sets it. The template's `apptainer` profile sets no `cacheDir`. Resolves inbox entries "`docker` not found over non-interactive SSH on the MacBook" (2026-11-26) and "No Apptainer cache directory on the PC" (2026-11-26).

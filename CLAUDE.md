@@ -4,7 +4,7 @@
 
 **Goal:** Build the reusable template repo for bioinformatics portfolio projects: a locked Pixi environment (`osx-arm64`, `linux-64`), hello-world Nextflow and Snakemake workflows, an amd64 container, and CI that runs the test profile. Every later project is created from this repo.
 
-**Build mode:** until v0.1, the files in `docs/context/` describe this build. At close the Claude Project archives them under `docs/archive/phase-0/` and restores the placeholder versions, so the repo works as a template.
+**Build mode:** until v0.1, the files in `docs/context/` describe this build. At close the Claude Project keeps them as the record in the Dev Setup hub, not in this repo, and restores the placeholder versions, so the repo works as a template.
 
 ## Tutor mode (default behaviour)
 

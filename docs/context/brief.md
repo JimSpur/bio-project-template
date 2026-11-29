@@ -23,10 +23,10 @@ Can one small public repo give every later portfolio project the same reproducib
 - The same `pixi.lock` installs and the test workflows (Snakemake and Nextflow) pass on the Mac Studio and the Ubuntu PC. Each run is logged in `docs/context/status.md` with host, commit and path.
 - The MacBook Pro runs the test profile from the same lockfile.
 - CI on a standard Linux runner builds the amd64 container and runs the Nextflow test profile, and is green.
-- The README states the question, how to run the tests in one command, and how to create a new project from the template.
+- The README opens with what the template provides, and says how to run the tests in one command and how to create a new project from the template.
 - `nf-core/demo` passes using the template's Pixi `nextflow`: Docker on a Mac, Apptainer on the PC.
 - James wrote the workflow logic and README himself with Code as tutor, and reviewed every plumbing file Code drafted (see `CLAUDE.md`). The Hours table shows the real time taken.
-- At close: build context archived under `docs/archive/phase-0/`, placeholders restored, "Template repository" flag set on GitHub, tag `v0.1`.
+- At close: build context kept as the record in the Dev Setup hub (not in this repo), placeholders restored, "Template repository" flag set on GitHub, tag `v0.1`.
 
 ## Portfolio notes
 
