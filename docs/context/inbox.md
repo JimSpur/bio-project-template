@@ -31,6 +31,11 @@
 - Question or proposal: this belongs to the dotfiles repo, not this template. Add to the shared `~/.tmux.conf`: `set -g extended-keys on` and `set -as terminal-features 'xterm*:extkeys'` (for Ghostty, `xterm-ghostty:extkeys` may be needed to match its TERM), then restart the tmux server. Not tested by Code. Record it in the Dev Setup hub if it works.
 - Impact if ignored: multi-line prompts in Claude Code inside tmux need the `\` workaround on every machine that uses the shared config.
 
+### 2026-11-29: README not listed as a place to rename the image tag
+- Context: design step 9 says the create-a-project steps rename `bio-project-template:dev` in `workflow/nextflow.config`, `.github/workflows/ci.yml` and the README. James's README (`6f23fb5`) lists only `ci.yml` and `nextflow.config` for the tag (plus the project name in `pixi.toml` and `containers/Dockerfile`). His reason: the README is for the template, and a new project writes its own README.
+- Question or proposal: drop "and the README" from design step 9, or add a step "replace the README" to the create-a-project steps.
+- Impact if ignored: the design and the README disagree; minor.
+
 ## Resolved
 
 ### 2026-11-26: Python pinned to 3.14 in `pixi.toml`
