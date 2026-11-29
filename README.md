@@ -1,8 +1,14 @@
 # bio-project-template
-A template repository for bioinformatics projects using pixi, Docker/Apptainer, Nextflow and Snakemake.  
- 
-- Requires pixi version `0.85.0` 
-- For running amd64 docker images on Mac osx-arm64, use Orbstack for Rosetta emulation.
+A template repository for reproducible bioinformatics projects and workflows on Linux and macOS using pixi, Docker/Apptainer, Nextflow and Snakemake, tested in CI.
+
+- Requires pixi version `>=0.85.0`
+	- [pixi install docs](https://pixi.prefix.dev/latest/installation/)
+- For running amd64 docker images on Mac osx-arm64, use OrbStack for Rosetta emulation.
+	- [OrbStack install docs](https://docs.orbstack.dev/quick-start)
+- Linux systems use Docker Engine:
+	- [Docker Engine install docs](https://docs.docker.com/engine/install/)
+- Optional: nf-core/demo uses Apptainer profile on Linux:
+	- [Apptainer install docs](https://apptainer.org/docs/admin/main/installation.html#install-unprivileged-from-pre-built-binaries)
 
 ## Quick Start
 
@@ -23,7 +29,9 @@ Clone the template repository then, from the repo root:
 	- `pixi.toml`
 	- `containers/Dockerfile`
 
-3. Layout
+3. Replace template README with project README
+
+4. Layout
 
 ```text
 .
