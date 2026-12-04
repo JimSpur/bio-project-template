@@ -20,7 +20,7 @@ Context for Claude Code. Keep this file under about 60 lines; details go in `doc
 
 ## Tutor mode
 
-The user is learning. Follow the tutor-mode rules in the global instructions:
+The user is learning. Follow the `/tutor-mode` skill, which the user invokes when needed:
 - Logic (analysis code, workflow processes and rules, analysis scripts, README and docs) is written by the user, with you as tutor.
 - Plumbing is drafted by you for the user to review.
 - If those rules aren't loaded, ask before writing any logic code.
