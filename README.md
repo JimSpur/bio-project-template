@@ -39,8 +39,7 @@ Clone the template repository then, from the repo root:
 .
 ├── .claude
 │   └── commands
-│       ├── handoff.md
-│       └── sync-context.md
+│       └── handoff.md
 ├── .editorconfig
 ├── .gitattributes
 ├── .github
@@ -56,8 +55,6 @@ Clone the template repository then, from the repo root:
 │   └── context
 │       ├── brief.md
 │       ├── decisions.md
-│       ├── design.md
-│       ├── inbox.md
 │       └── status.md
 ├── LICENSE
 ├── pixi.lock
@@ -77,9 +74,7 @@ Clone the template repository then, from the repo root:
 
 - For deploying on Mac arm64 and Linux x86 ensure `platforms = ['osx-arm64', 'linux-64']` is set under `[workspace]` in pixi.toml.
 - When running `docker build` on Apple silicon specify `--platform linux/amd64` to build amd64 images. Run under Rosetta emulation with Orbstack. A docker platform mismatch warning is expected.
-- Not specifying `--platform` during `docker build` will build native arm64 images on Mac.
 - HPC/cloud/CI is x86. Release images should always be built for linux/amd64.
-- If building osx-arm64 native Mac images, always test HPC/cluster compatibility by building the image as amd64 and running under x86 emulation.
 - The template sets no apptainer cache directory. By default, apptainer called by nextflow caches images in `<work-dir>/singularity`.
 - Cleaning work/ will delete cached images. Add to shell startup file: `export NXF_APPTAINER_CACHEDIR=~/<cache-dir>/nxf-cache`.
 
@@ -92,9 +87,9 @@ Clone the template repository then, from the repo root:
 - Example launch command on Linux with Apptainer: `pixi run -m ~/pathTo/repo nextflow run nf-core/demo -profile test,apptainer --outdir ~/pathTo/results -w ~/pathTo/work -r 1.2.0`
 
 ## Coding agent workflow notes
-- It may be useful to pass knowledge and context between an agent working in the repo and an external AI project.
-- docs/context contains agent files for handoff and context sync. CLAUDE.md contains the necessary agent instructions.
-- Run /sync-context at the start of coding session and /handoff at the end.
+- For ongoing projects using agentic workflows, store standing instructions, context and knowledge in consicely written markdown documents.
+- docs/context contains these agent files. CLAUDE.md contains the necessary agent instructions for storing and managing them.
+- Run /handoff at the end to write current context to docs.
 
 ## License
 

@@ -1,10 +1,10 @@
 # Decisions
 
-<!-- Owner: Claude Project. Newest first. Claude Code reads this; do not edit. -->
+<!-- Claude Code adds entries as decisions are made. Newest first. -->
 
 ## Learned tasks (Claude may automate)
 
-None yet. The Project adds a task here when the user says they can do it themselves.
+None yet. Add a task here when the user says they can do it themselves.
 
 ## YYYY-MM-DD: <decision title>
 

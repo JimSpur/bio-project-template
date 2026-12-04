@@ -1,6 +1,6 @@
 # Status
 
-<!-- Owner: Claude Code. Rewritten by /handoff at the end of each session. -->
+<!-- Rewritten by /handoff at the end of each session. -->
 
 Last updated: YYYY-MM-DD, machine: <Studio | MacBook | PC>, commit: <short hash>
 
@@ -16,9 +16,9 @@ Last updated: YYYY-MM-DD, machine: <Studio | MacBook | PC>, commit: <short hash>
 
 - <item and what it is waiting for>
 
-## Deviations from the design
+## Deviations from the brief
 
-- <what was done differently and why; also raise it in inbox.md>
+- <what was done differently and why; also record it in decisions.md>
 
 ## Results
 
