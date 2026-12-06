@@ -25,13 +25,6 @@ Last updated: YYYY-MM-DD, machine: <Studio | MacBook | PC>, commit: <short hash>
 | Output | Host | Path | Produced by (command, commit) |
 |---|---|---|---|
 
-## Hours
-
-<!-- One row per session. Ask the user; never estimate. Write "unknown" if they do not know. -->
-
-| Date | Session hours | Cumulative | Notes |
-|---|---|---|---|
-
 ## Next
 
 1. <the next concrete step>
