@@ -37,25 +37,16 @@ Clone the template repository then, from the repo root:
 
 ```text
 .
-├── .claude
-│   └── commands
-│       └── handoff.md
 ├── .editorconfig
 ├── .gitattributes
 ├── .github
 │   └── workflows
 │       └── ci.yml
 ├── .gitignore
-├── CLAUDE.md
 ├── config
 │   └── config.yaml
 ├── containers
 │   └── Dockerfile
-├── docs
-│   └── context
-│       ├── brief.md
-│       ├── decisions.md
-│       └── status.md
 ├── LICENSE
 ├── pixi.lock
 ├── pixi.toml
@@ -85,11 +76,6 @@ Clone the template repository then, from the repo root:
 - Set output path: `--outdir`, working directory: `-w`, pipeline version: `-r`, point pixi to the project manifest: `-m`
 - Example launch command on mac: `pixi run -m ~/pathTo/repo nextflow run nf-core/demo -profile test,docker,emulate_amd64 --outdir ~/pathTo/results -w ~/pathTo/work -r 1.2.0`
 - Example launch command on Linux with Apptainer: `pixi run -m ~/pathTo/repo nextflow run nf-core/demo -profile test,apptainer --outdir ~/pathTo/results -w ~/pathTo/work -r 1.2.0`
-
-## Coding agent workflow notes
-- For ongoing projects using agentic workflows, store standing instructions, context and knowledge in consicely written markdown documents.
-- docs/context contains these agent files. CLAUDE.md contains the necessary agent instructions for storing and managing them.
-- Run /handoff at the end to write current context to docs.
 
 ## License
 
